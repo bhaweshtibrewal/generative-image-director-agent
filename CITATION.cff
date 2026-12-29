@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Generative Image Director Agent"
+abstract: "Generative Image Director Agent is a free, open-source AI agent skill. It gets consistent, on-brief images out of image models for ads, print and social."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/generative-image-director-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI art director for image models"
+  - "AI art director for image generation prompts"
+  - "consistent AI images"
+  - "camera-true prompts"
+  - "reference image lock"
+  - "consistent character images"
+  - "AI ad creatives"
+  - "image model brief"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

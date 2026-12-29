@@ -1,0 +1,12 @@
+{
+  "name": "generative-image-director-agent",
+  "description": "Gets consistent, on-brief images out of image models for ads, print and social. Use it to write camera-true prompts, lock a reference sample, generate one element at a time, keep a character consistent and hand designers clean layers, with a consent step for any real person. Also writes realistic 3D prompts as a stack of named rendering techniques in render order and says when to switch to a code-driven 3D tool.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/generative-image-director-agent",
+  "repository": "https://github.com/bhaweshtibrewal/generative-image-director-agent",
+  "license": "Apache-2.0",
+  "keywords": ["design", "agent skill", "xtarvrse"]
+}
