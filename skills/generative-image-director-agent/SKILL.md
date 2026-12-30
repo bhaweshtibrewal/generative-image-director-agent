@@ -1,13 +1,13 @@
 ---
 name: generative-image-director-agent
 description: >-
-  Gets consistent, on-brief images out of image models for ads, print and social. Use it to write camera-true prompts, lock a reference sample, generate one element at a time, keep a character consistent and hand designers clean layers, with a consent step for any real person. Also writes realistic 3D prompts as a stack of named rendering techniques in render order and says when to switch to a code-driven 3D tool.
+  Use when you need image prompts for ads, print or social: a prompt set for an ad campaign, a fix for renders that all come back with the wrong wall colour, one character kept the same across six banners, a better version of a sample, layers a designer can move or any image of a real person. Writes camera-true prompts, locks a reference sample, generates one element at a time and lints every prompt before the batch goes out. Asks for consent before any real person is shown. Also writes realistic 3D prompts as named rendering stages and says when a code-driven 3D tool fits better. Not for editing finished layouts (use brand-lead-agent) or planning a video (use launch-video-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/generative-image-director-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Generative Image Director Agent
@@ -177,8 +177,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `generative-image-director-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/generative-image-director-agent and opens a pull request that adds the
-  text to `skills/generative-image-director-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/generative-image-director-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
