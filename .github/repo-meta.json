@@ -1,6 +1,6 @@
 {
   "description": "Generative Image Director Agent: AI art director for image models, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It gets consistent, on-brief images out of image models for ads, print and social. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/generative-image-director-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/generative-image-director-agent/",
   "topics": [
     "image-generation",
     "prompt-engineering",
