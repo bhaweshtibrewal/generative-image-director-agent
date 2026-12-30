@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/generative-image-director-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Generative Image Director Agent
