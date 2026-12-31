@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/generative-image-director-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Generative Image Director Agent
@@ -133,6 +133,11 @@ Run this before the first task in a project. On every later run, read the files 
 - `elements/`: approved elements on transparent ground.
 - `layers/`: numbered layer files plus `00-preview.png` for each design.
 - `job.md`: brief, references used, consent notes, rejected renders and why.
+
+## What the script does not see
+
+`prompt_lint.py` reads the words of a prompt, never the image. It knows a fixed list of English words.
+It does not see that a name belongs to a real person or a brand, so read each prompt for names yourself.
 
 ## Quality checklist
 

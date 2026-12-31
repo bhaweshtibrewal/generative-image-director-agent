@@ -2,6 +2,15 @@
 
 All notable changes to Generative Image Director Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+Fixes to `prompt_lint.py`.
+
+- Fixed: an empty prompts file gave "0 prompt(s), 0 problem(s)" and passed. An empty or missing file is now exit 2 with one line.
+- Fixed: a second file on the command line was ignored without a word. It is refused now.
+- Fixed: a phrase such as "looks like" was missed when it wrapped over a line.
+- Fixed: people in the plural ("two women", "shop owners") were not checked for an age.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
