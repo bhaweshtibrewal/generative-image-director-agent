@@ -1,6 +1,6 @@
 # Generative Image Director Agent
 
-> Generative Image Director Agent: AI art director for image models, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It gets consistent, on-brief images out of image models for ads, print and social. Free under Apache-2.0.
+> Generative Image Director Agent: AI art director for image models, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Measure the picture before your headline goes on it, then fix the prompt behind it. Measures the finished PNG: is the text half empty, can the words be read on it, is the wall the colour you asked for, does each ad size still hold the person and where to crop. Knows what OpenAI, Google and FLUX advise for twelve common faults. Free under Apache-2.0.
 
 Generative Image Director Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/generative-image-director-agent. Apache-2.0. See NOTICE.
