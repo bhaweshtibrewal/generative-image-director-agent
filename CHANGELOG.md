@@ -2,6 +2,14 @@
 
 All notable changes to Generative Image Director Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/render_check.py` measures a finished PNG: is the text half empty, can the words be read, is the wall the colour you asked for, where to crop for each ad size and is the background really transparent. Tests and drawn samples included.
+- New: `references/faults.md`: twelve common faults with the fix OpenAI, Google and Black Forest Labs advise, plus ad sizes. Read on 31 December 2026, with links.
+- New: `prompt_lint.py --tool openai|gemini|flux` knows that FLUX.2 has no negative prompts and that Google wants no solid background beside a transparent one.
+- Fixed: `prompt_lint.py` passed "A plumber smiling" without an age. Job names count as people now.
+- Removed: `references/house-look-defaults.md`. The look comes from your brand, not from this agent.
+
 ## v0.4.1
 
 Fixes to `prompt_lint.py`.

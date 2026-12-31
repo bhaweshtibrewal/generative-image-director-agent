@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/generative-image-director-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/generative-image-director-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Generative Image Director Agent** is a free, open-source AI agent skill. It gets consistent, on-brief images out of image models for ads, print and social. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**The picture looks fine. Then your headline goes on it.** A plant stands in the text half, white is not white beside your website and
+the tall ad cuts off a shoulder. The script measures that before you pay for more pictures:
+
+```text
+$ python3 scripts/render_check.py banner-first.png --text left --wall "#FFFFFF" --ink "#1A1A1A" --sizes 1200x628,1200x1200,720x900
+  FAIL        the left half is not empty: 18% of it is covered, mostly bottom centre
+  FAIL        words in #1A1A1A on it: contrast 3.3 to 1 in the worst places, 4.5 is needed (3 for large type)
+  FAIL        the wall is #FAE4D2 and not #FFFFFF: more yellow and darker and more pink (distance 15)
+  FAIL        720x900: cuts 12% off the subject
+```
+
+Shortened. The sample is a drawn picture from `examples/make_samples.py`, so you can repeat it. For the fix there is a table: twelve
+faults with what OpenAI, Google and FLUX themselves advise, read on 31 December 2026. The script reads PNG files on your machine.
+It does not see hands, faces, spelling or logos. It makes no picture.
 
 <h3>A famous face is stopped early</h3>
 
@@ -49,22 +64,20 @@ One description block is reused in every request, and a render that reads too yo
 
 **What it won't do:** editing finished layouts (use the [Brand Lead Agent](https://github.com/bhaweshtibrewal/brand-lead-agent)) or planning a video (use the [Launch Video Producer Agent](https://github.com/bhaweshtibrewal/launch-video-agent)).
 
-**What the script does not see:** `prompt_lint.py` reads the words of a prompt, never the image. It knows a fixed list of English words.
+**What the scripts do not see:** `render_check.py` reads PNG only and finds a person only on a plain background. `prompt_lint.py` reads the words of a prompt, never the image. It knows a fixed list of English words.
 It does not see that a name belongs to a real person or a brand, so read each prompt for names yourself.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-- Starts with a consent gate for any real person. No consent, no generation. No face data is ever stored.
-- Locks the client's sample as the minimum bar and uploads it with each request.
-- Writes prompts from the viewer's side, with the person's role and age band, a plain background and a clear text zone.
-- Builds images one element at a time and keeps characters consistent across sizes.
-- Lints prompt batches with `scripts/prompt_lint.py` before they go to the model.
-- Hands designers numbered transparent layers at full canvas size, plus a stacked preview.
+1. **The measurement.** Text half, contrast, wall colour, crop for each ad size, real transparency and the same wall over a whole set.
+2. **Twelve faults.** What to write in the prompt by the makers' own guides. What to do when it stays.
+3. **Prompts.** Viewer's left and right, age bands, colour codes and an empty half. Checked in a batch before you pay.
+4. **The same person again.** One description block and one approved picture as reference.
+5. **Parts for a designer.** Numbered layers that fit on each other.
+6. **Consent.** No real person without a written yes, no lookalikes and no foreign logos.
 
-- **Realistic 3D stack.** Describes a scene in five render stages (geometry, materials, lighting, air and camera, grade) with named techniques, and says when to switch to a code-driven 3D tool.
-- **Video from stills.** Locks key frames from approved stills and checks every clip at full size. Prompts follow
-  the shared house-look defaults.
+It writes prompts, measurements and a list of fixes. It makes no picture and calls no paid tool by itself.
 
 </details>
 
@@ -77,6 +90,8 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/generative-image-director-agent
 cd generative-image-director-agent/examples
+python3 make_samples.py .
+python3 ../skills/generative-image-director-agent/scripts/render_check.py banner-first.png --text left --wall "#FFFFFF" --ink "#1A1A1A" --sizes 1200x628,1200x1200,720x900
 python3 ../skills/generative-image-director-agent/scripts/prompt_lint.py prompts.txt
 python3 ../skills/generative-image-director-agent/scripts/prompt_lint.py fixed.txt
 python3 ../skills/generative-image-director-agent/scripts/prompt_lint.py likeness.txt
@@ -113,25 +128,28 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/generative-image-director-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your tools, references and consent records, then asks for the minimum text size and any house-look items to switch off. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste or point at, before any question. Then the skill reads `.crew/profile.md` (shared
+by every crew member) and `.crew/generative-image-director-agent.md` if they exist, asks at most 3 short questions with defaults and offers to
+save the answers: which image tool, the colour codes of the brand and the sizes needed. Skip any question, or say "reconfigure" later. No secrets are
+stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/generative-image-director-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/generative-image-director-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is Markdown plus one standard-library Python script (`prompt_lint.py`) that runs only when you call it. No account.
+4. The skill is Markdown and two Python scripts (standard library, no network). No binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
+- Never invent facts, numbers or quotes. A maker's advice comes with its link and date.
+- A real, recognisable person: written consent for this use first. No consent, no prompt. Never keep face data.
+- No public figures, no lookalikes, no foreign logos and no living artist's style.
+- A real product: work from its photo and compare shape and label. A picture must not promise what is not sold.
+- Every picture costs money or credits: say how many you would make and wait for a yes. You call no paid tool by yourself.
+- Never call a picture checked when only the script saw it.
 
 </details>
 
@@ -142,19 +160,19 @@ From `SKILL.md`, word for word:
 
 The skill loads when a request looks like one of these:
 
-- Writing image prompts for ads, print or social.
-- Fixing renders that keep drifting in colour, age or placement.
-- Keeping one character consistent across a set.
-- Improving on a sample image without losing what made it work.
-- Preparing layered files for a designer.
+- "Can I put my headline on this picture?"
+- "Every render comes back with a pink wall. Fix the prompt."
+- "Keep the same character across six banners."
+- "I need this as a cut-out with a transparent background."
+- "Write image prompts for this ad set."
+- "Give the designer separate layers they can move around."
 
 ## Example prompts
 
 ```text
-Here is our approved sample banner. Write prompts for the same scene in three sizes with the person on the right and
-the left half clear for text. Lint them and plan the layers our designer needs.
-
-Write a realistic 3D prompt for a ceramic coffee cup on a bakery counter, in five stages, with the right half clear for text.
+Check banner.png: my dark headline goes on the left, the wall should be white and I need it for Google and LinkedIn. Tell me what to change in the prompt.
+Write one prompt for a banner for my heating repair firm. Person on the right, left half empty. I use ChatGPT.
+I need the same shop owner in six pictures. Give me the description block and tell me how to keep her the same.
 ```
 
 </details>
@@ -277,17 +295,12 @@ Installer commands change between versions. If one fails, check it against your 
 ## Repo layout
 
 ```text
-skills/generative-image-director-agent/SKILL.md  the workflow (Agent Skills format)
+skills/generative-image-director-agent/SKILL.md          the workflow (Agent Skills format)
+skills/generative-image-director-agent/references/       tables, templates and the worked example
+skills/generative-image-director-agent/scripts/          the scripts the skill runs
+examples/                         files to try the scripts on
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
-skills/generative-image-director-agent/references/   prompt anatomy, consent and rights, layer hand-off
-skills/generative-image-director-agent/scripts/prompt_lint.py   image prompt lint
-tests/                            plain-assert tests (python3 tests/run_all.py)
-skills/generative-image-director-agent/references/   prompt anatomy, consent and rights, layer hand-off
-skills/generative-image-director-agent/scripts/prompt_lint.py   image prompt lint
-tests/                            plain-assert tests (python3 tests/run_all.py)
-skills/generative-image-director-agent/references/   prompt anatomy, consent and rights, layer hand-off
-skills/generative-image-director-agent/scripts/prompt_lint.py   image prompt lint
-tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace

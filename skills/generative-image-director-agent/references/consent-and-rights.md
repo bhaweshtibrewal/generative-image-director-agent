@@ -22,4 +22,5 @@
 ## Tool terms
 
 Image tools change their terms of use. Check the current terms for commercial use, ownership of outputs and content
-rules before a paid job. When unsure, ask the Head of legal.
+rules before a paid job. This is general information, not legal advice. When unsure, ask a
+lawyer in your country.

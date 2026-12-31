@@ -31,3 +31,17 @@ def test_likeness_and_mood_wall():
 
 def test_split_on_blank_lines():
     assert len(pl.split("one\n\ntwo\n \nthree")) == 3
+
+
+def test_a_job_name_is_a_person():
+    for who in ("A plumber smiling", "An electrician stands at a van", "A young chef holding a pan", "Two nurses talking"):
+        assert any("age cue" in p for p in pl.lint(who + ". Plain white background.")), who
+    for thing in ("A flower standing in a vase", "A coffee container sitting on a counter", "The printer works"):
+        assert not any("age cue" in p for p in pl.lint(thing + ". Plain white background.")), thing
+
+
+def test_tool_rules():
+    text = "An empty street, no cars, grey background."
+    assert any("FLUX.2 has no negative" in p for p in pl.lint(text, "flux")) and pl.lint(text, "openai") == []
+    assert any("solid one" in p for p in pl.lint("A mug, transparent, white background.", "gemini"))
+    assert pl.main(["x.txt", "--tool", "other"]) == 2

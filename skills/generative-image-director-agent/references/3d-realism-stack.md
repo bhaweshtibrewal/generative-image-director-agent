@@ -22,8 +22,7 @@ LED, a lit menu board).
 
 **3. Lighting.** Light makes an object feel heavy and present. Ask for shadow mapping so objects rest on what holds
 them, global or baked illumination so light bounces onto nearby surfaces and reflections on the surfaces that should
-mirror (a glossy counter, a glass case). When many identical objects repeat, ask for GPU instancing so the scene
-stays cheap to render.
+mirror (a glossy counter, a glass case).
 
 **4. Air and camera.** Depth comes from the space between objects. Volumetric light shows a beam through dust or steam.
 Exponential fog makes distance read as distance. Then set the camera: lens length, height, a touch of bloom on the
