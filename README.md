@@ -5,13 +5,13 @@
   <img src="assets/header-light.png" alt="Generative Image Director Agent: Measure the picture before your headline goes on it, then fix the prompt behind it. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
-# Generative Image Director Agent: AI art director for image models
+# Generative Image Director: AI pictures you can really use
+
+AI art director for image models: an AI agent skill for Claude, ChatGPT and Gemini. Works in Claude Code, Codex, Cursor and GitHub Copilot too.
 
 <h3>Measure the picture before your headline goes on it, then fix the prompt behind it.</h3>
 
-Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
-
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/generative-image-director-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/generative-image-director-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -332,6 +332,17 @@ In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words t
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
 
 </details>
+
+## Make this agent better
+
+Did it get something wrong? You can help from your browser. No terminal and no setup.
+
+- **Tell us what went wrong:** [open the form](https://github.com/bhaweshtibrewal/generative-image-director-agent/issues/new?template=agent-got-it-wrong.yml&agent=Generative%20Image%20Director%20Agent). It asks three things: what you asked, what came back and what you expected.
+- **Fix the words yourself:** [open this agent's text](https://github.com/bhaweshtibrewal/generative-image-director-agent/edit/main/skills/generative-image-director-agent/SKILL.md), change it and press the green button. GitHub makes
+  your own copy and the pull request.
+- **Suggest an agent we do not have:** [open the form](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml).
+
+Every report gets an answer or a fix within 15 days. [How it works, in one page](https://github.com/bhaweshtibrewal/ai-agents/blob/main/CONTRIBUTING.md).
 
 ## About the maker
 

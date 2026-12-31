@@ -2,6 +2,12 @@
 
 All notable changes to Generative Image Director Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Generative Image Director: AI pictures you can really use". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/render_check.py` measures a finished PNG: is the text half empty, can the words be read, is the wall the colour you asked for, where to crop for each ad size and is the background really transparent. Tests and drawn samples included.
