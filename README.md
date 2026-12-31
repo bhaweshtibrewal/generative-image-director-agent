@@ -23,21 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**The picture looks fine. Then your headline goes on it.** A plant stands in the text half, white is not white beside your website and
-the tall ad cuts off a shoulder. The script measures that before you pay for more pictures:
-
-```text
-$ python3 scripts/render_check.py banner-first.png --text left --wall "#FFFFFF" --ink "#1A1A1A" --sizes 1200x628,1200x1200,720x900
-  FAIL        the left half is not empty: 18% of it is covered, mostly bottom centre
-  FAIL        words in #1A1A1A on it: contrast 3.3 to 1 in the worst places, 4.5 is needed (3 for large type)
-  FAIL        the wall is #FAE4D2 and not #FFFFFF: more yellow and darker and more pink (distance 15)
-  FAIL        720x900: cuts 12% off the subject
-```
-
-Shortened. The sample is a drawn picture from `examples/make_samples.py`, so you can repeat it. For the fix there is a table: twelve
-faults with what OpenAI, Google and FLUX themselves advise, read on 31 December 2026. The script reads PNG files on your machine.
-It does not see hands, faces, spelling or logos. It makes no picture.
-
 <h3>A famous face is stopped early</h3>
 
 <img align="right" src="assets/row-1.svg" alt="A famous face is stopped early: a captured run" width="470">
@@ -64,11 +49,26 @@ One description block is reused in every request, and a render that reads too yo
 
 **What it won't do:** editing finished layouts (use the [Brand Lead Agent](https://github.com/bhaweshtibrewal/brand-lead-agent)) or planning a video (use the [Launch Video Producer Agent](https://github.com/bhaweshtibrewal/launch-video-agent)).
 
-**What the scripts do not see:** `render_check.py` reads PNG only and finds a person only on a plain background. `prompt_lint.py` reads the words of a prompt, never the image. It knows a fixed list of English words.
-It does not see that a name belongs to a real person or a brand, so read each prompt for names yourself.
-
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**The picture looks fine. Then your headline goes on it.** A plant stands in the text half, white is not white beside your website and
+the tall ad cuts off a shoulder. The script measures that before you pay for more pictures:
+
+```text
+$ python3 scripts/render_check.py banner-first.png --text left --wall "#FFFFFF" --ink "#1A1A1A" --sizes 1200x628,1200x1200,720x900
+  FAIL        the left half is not empty: 18% of it is covered, mostly bottom centre
+  FAIL        words in #1A1A1A on it: contrast 3.3 to 1 in the worst places, 4.5 is needed (3 for large type)
+  FAIL        the wall is #FAE4D2 and not #FFFFFF: more yellow and darker and more pink (distance 15)
+  FAIL        720x900: cuts 12% off the subject
+```
+
+Shortened. The sample is a drawn picture: `python3 make_samples.py .` inside `examples/` makes it, so you can repeat the run. For the fix there is a table: twelve
+faults with what OpenAI, Google and FLUX themselves advise, read on 31 December 2026. The script reads PNG files on your machine.
+It does not see hands, faces, spelling or logos. It makes no picture.
+
+**What the scripts do not see:** `render_check.py` reads PNG only and finds a person only on a plain background. `prompt_lint.py` reads the words of a prompt, never the image. It knows a fixed list of English words.
+It does not see that a name belongs to a real person or a brand, so read each prompt for names yourself.
 
 1. **The measurement.** Text half, contrast, wall colour, crop for each ad size, real transparency and the same wall over a whole set.
 2. **Twelve faults.** What to write in the prompt by the makers' own guides. What to do when it stays.
