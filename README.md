@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Generative Image Director Agent: Gets consistent, on-brief images out of image models for ads, print and social. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Generative Image Director Agent: Measure the picture before your headline goes on it, then fix the prompt behind it. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Generative Image Director Agent: AI art director for image models
 
-<h3>Fix the prompt before the whole batch comes back with the same pink wall.</h3>
+<h3>Measure the picture before your headline goes on it, then fix the prompt behind it.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of prompt_lint.py: three image prompts show six problems, then the reworded prompts pass." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a banner that looked fine fails on the empty half, the contrast and the wall colour, then passes after two changes." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,17 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>Twelve faults and the makers' own fix</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Twelve faults and the makers' own fix: quoted from the worked example" width="470">
+
+For each common fault you get what the maker of the image model advises, with its link.
+
+<br clear="all">
+
 <h3>A famous face is stopped early</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A famous face is stopped early: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="A famous face is stopped early: a captured run" width="470">
 
 A prompt that asks for a look-alike is flagged: it needs written consent or has to be removed.
 
@@ -33,7 +41,7 @@ A prompt that asks for a look-alike is flagged: it needs written consent or has 
 
 <h3>Mood words that turn a wall peach</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Mood words that turn a wall peach: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Mood words that turn a wall peach: quoted from the worked example" width="470">
 
 It flags a mood word next to a wall, because the model paints the mood and not the colour.
 
@@ -41,7 +49,7 @@ It flags a mood word next to a wall, because the model paints the mood and not t
 
 <h3>The character stays the same age</h3>
 
-<img align="right" src="assets/row-3.svg" alt="The character stays the same age: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="The character stays the same age: quoted from the worked example" width="470">
 
 One description block is reused in every request, and a render that reads too young is regenerated.
 
@@ -90,10 +98,6 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/generative-image-director-agent
 cd generative-image-director-agent/examples
-python3 make_samples.py .
-python3 ../skills/generative-image-director-agent/scripts/render_check.py banner-first.png --text left --wall "#FFFFFF" --ink "#1A1A1A" --sizes 1200x628,1200x1200,720x900
-python3 ../skills/generative-image-director-agent/scripts/prompt_lint.py prompts.txt
-python3 ../skills/generative-image-director-agent/scripts/prompt_lint.py fixed.txt
 python3 ../skills/generative-image-director-agent/scripts/prompt_lint.py likeness.txt
 ```
 
