@@ -10,7 +10,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "generative-image-director-agent" / "scripts"
 CASES = {
     "prompt_lint.py": lambda tmp: [_write(tmp, 'prompts.txt', 'A red mug on a plain white background, centred.\n')],
+    "render_check.py": lambda tmp: [_plain_png(tmp), "--wall", "#FFFFFF"],
 }
+
+
+def _plain_png(tmp):
+    spec = importlib.util.spec_from_file_location("make_samples", ROOT / "examples" / "make_samples.py")
+    samples = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(samples)
+    p = pathlib.Path(tmp, "plain.png")
+    samples.png(p, 60, 40, lambda x, y: (255, 255, 255))
+    return str(p)
 
 
 def _write(tmp, name, text):

@@ -16,7 +16,7 @@ PNG only, up to 40 million pixels. A JPEG on a Mac: sips -s format png in.jpg --
 Colour distances are CIE76: below 6 passes, 12 counts as "something is there". These and the limit of 1.25
 times for enlarging are our rules of thumb.
 It does not see: hands, faces, age, spelling, logos or taste. Look at those yourself.
-Exit 0: no FAIL. Exit 1: a FAIL. Exit 2: nothing was measured.
+Exit 0: no FAIL and nothing left unchecked. Exit 1: a FAIL or a NOT CHECKED. Exit 2: nothing was measured.
 """
 import argparse
 import re
@@ -306,7 +306,7 @@ def main(argv=None):
             print(f"{path}: NOT MEASURED: {err if isinstance(err, Unreadable) else type(err).__name__}")
     print(f"{len(args.files) - broken} of {len(args.files)} pictures measured: {marks.count('FAIL')} FAIL, {marks.count('NOT CHECKED')} NOT CHECKED, "
           f"{marks.count('ok')} ok. Hands, faces, age, spelling and logos: look yourself.")
-    return 2 if broken or not marks else 1 if "FAIL" in marks else 0
+    return 2 if broken or not marks else 1 if "FAIL" in marks or "NOT CHECKED" in marks else 0
 
 
 if __name__ == "__main__":

@@ -2,6 +2,14 @@
 
 All notable changes to Generative Image Director Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `render_check.py` ended with exit 0 when a check came out NOT CHECKED, which reads as all clear. It now ends with exit 1.
+- Fixed: `prompt_lint.py` did not ask for an age cue for children, babies and teenagers, nor for trades such as plumber, nurse and chef. It does now. "A chef's knife" stays a thing.
+- Fixed: `prompt_lint.py` let a real person named by their role through ("our CEO", "my daughter"). It now asks for written consent first.
+
 ## v0.5.1
 
 - The page has a new title: "Generative Image Director: AI pictures you can really use". What it runs in stands in the first line under it.

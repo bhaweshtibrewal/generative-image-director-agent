@@ -110,7 +110,7 @@ def test_busy_background_is_not_checked_and_not_ok():
     with tempfile.TemporaryDirectory() as d:
         p = write(pathlib.Path(d, "b.png"), 80, 80, lambda x, y: tuple(rnd.randint(0, 255) for _ in range(3)))
         code, text = run(p, "--sizes", "40x40")
-    assert "NOT CHECKED" in text and "0 ok" in text
+    assert code == 1 and "NOT CHECKED" in text and "0 ok" in text, (code, text)  # was exit 0: read as all clear
 
 
 def test_nothing_measured_is_exit_2():

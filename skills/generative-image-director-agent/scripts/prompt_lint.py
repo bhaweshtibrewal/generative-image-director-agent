@@ -3,6 +3,7 @@
 
 usage: prompt_lint.py prompts.txt [--tool openai|gemini|flux]     prompts separated by a blank line
 With --tool it also applies what that maker says about "no ..." and transparent backgrounds (references/faults.md).
+It does not see real names or brands: read each prompt for those yourself.
 Exit 1 when any prompt has a problem, 2 when nothing was checked (no file, no prompts or more than one file).
 """
 import re
@@ -10,13 +11,19 @@ import sys
 
 SUBJECT_SIDE = re.compile(r"\b(his|her|their|its)\s+(left|right)\b", re.I)
 PERSON = re.compile(r"\b(man|men|woman|women|persons?|people|owners?|workers?|drivers?|managers?|customers?|girls?|boys?|lady|ladies|"
-                    r"gentleman|gentlemen|founders?|farmers?|doctors?|teachers?|students?|couples?|family|families)\b", re.I)
+                    r"gentleman|gentlemen|founders?|farmers?|doctors?|teachers?|students?|couples?|family|families)\b|"
+                    r"\b(child|children|kids?|bab(?:y|ies)|toddlers?|teenagers?|plumbers?|electricians?|nurses?|chefs?|mechanics?|bakers?)\b"
+                    r"(?!['\u2019])", re.I)  # "a chef's knife" is a thing
 AGE = re.compile(r"\b(\d{2}s|\d{1,2}\s*(years?|yrs?)\s*old|aged|teen|twenties|thirties|forties|fifties|sixties|"
-                 r"seventies|middle-aged|elderly|older|senior|young adult|mid-career|in (his|her|their) (early|mid|late)?\s*\w+ies)\b", re.I)
+                 r"seventies|middle-aged|elderly|older|senior|young adult|mid-career|toddlers?|bab(?:y|ies)|teenagers?|"
+                 r"in (his|her|their) (early|mid|late)?\s*\w+ies)\b", re.I)
 BACKGROUND = re.compile(r"\b(background|backdrop|wall|walls|setting|office|studio|outdoors|street|room|kitchen|shop)\b", re.I)
 TEXT_WORDS = re.compile(r"\b(headline|text|copy|words)\b", re.I)
 TEXT_CLEAR = re.compile(r"\b(empty|clear|plain|blank|no objects|nothing)\b", re.I)
 LIKENESS = re.compile(r"\b(looks? like|lookalike|in the style of|celebrity|famous|logo of|photo of [A-Z][a-z]+ [A-Z][a-z]+)", re.I)
+# "our CEO", "my daughter", "the client's founder": a real person, however the prompt describes them.
+REAL_PERSON = re.compile(r"\b(?:our|my|your|the client's|the company's)\s+(?:own\s+)?(?:ceo|founder|boss|owner|manager|director|staff|"
+                         r"employees?|colleagues?|wife|husband|partner|son|daughter|mum|mom|dad|mother|father|team|(?:kids?|children)(?!['\u2019]))\b", re.I)  # "our kids' range" is a product
 MOOD_WALL = re.compile(r"\b(warm|cosy|cozy|pastel|soft-toned)\b[^.]{0,30}\bwalls?\b|\bwalls?\b[^.]{0,30}\b(warm|cosy|cozy|pastel)\b", re.I)
 
 
@@ -47,6 +54,8 @@ def lint(prompt, tool=None):
         probs.append("text mentioned but no clear zone named: say which half stays empty")
     if LIKENESS.search(prompt):
         probs.append("likeness or third-party mark: needs written consent or must be removed")
+    if REAL_PERSON.search(prompt):
+        probs.append(f"'{REAL_PERSON.search(prompt).group(0)}' is a real person: written consent for this use first (references/consent-and-rights.md)")
     if MOOD_WALL.search(prompt):
         probs.append("mood word next to the wall: name the wall colour instead")
     if tool == "flux" and NEGATIVE.search(prompt):
